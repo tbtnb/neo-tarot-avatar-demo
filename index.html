@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090a12" />
+    <title>NEO TAROT · 月蚀之室</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main id="app" class="app is-loading" aria-live="polite">
+      <section class="scene" aria-label="沉浸式塔罗占卜室">
+        <div id="sceneA" class="scene-image scene-image-a"></div>
+        <div id="sceneB" class="scene-image scene-image-b"></div>
+        <div class="scene-grade"></div>
+        <div class="rain" aria-hidden="true"></div>
+        <img id="particleOverlay" class="particle-overlay" alt="" />
+
+        <header class="quiet-header">
+          <button id="brandButton" class="brand" aria-label="返回入口">
+            <span class="brand-mark">N</span>
+            <span><strong>NEO TAROT</strong><small>月蚀之室</small></span>
+          </button>
+          <div class="quiet-actions">
+            <button id="soundButton" class="icon-button" aria-label="切换声音" title="声音"><i data-lucide="volume-2"></i></button>
+            <button id="subtitleButton" class="icon-button is-active" aria-label="切换字幕" title="字幕"><i data-lucide="subtitles"></i></button>
+            <button id="menuButton" class="icon-button" aria-label="打开设置" title="设置"><i data-lucide="menu"></i></button>
+          </div>
+        </header>
+
+        <div id="chapter" class="chapter-card">
+          <span id="chapterNumber">序章</span>
+          <strong id="chapterTitle">门槛</strong>
+        </div>
+
+        <div id="focusHint" class="focus-hint">
+          <span class="focus-ring"></span>
+          <span id="focusText">点亮烛火，进入房间</span>
+        </div>
+
+        <section id="cardRitual" class="card-ritual" aria-label="塔罗牌选择">
+          <div class="ritual-instruction">
+            <span id="ritualKicker">让手停在最有感觉的位置</span>
+            <strong id="ritualCount">请选择第一张牌</strong>
+          </div>
+          <div id="cardFan" class="card-fan"></div>
+          <div class="gesture-status">
+            <span id="gestureDot" class="gesture-dot"></span>
+            <span id="gestureText">鼠标选牌</span>
+            <button id="gestureToggle">开启手势</button>
+          </div>
+          <img id="reachingHand" class="reaching-hand" alt="第一人称伸手选牌" />
+        </section>
+
+        <section id="revealStage" class="reveal-stage" aria-label="牌面揭示">
+          <div id="revealedCards" class="revealed-cards"></div>
+          <div id="revealMeaning" class="reveal-meaning">
+            <span id="revealArcana">XVIII · 月亮</span>
+            <strong id="revealKeyword">看见不确定，而不是急着消灭它</strong>
+          </div>
+        </section>
+
+        <section id="dialogue" class="dialogue">
+          <div class="speaker-row">
+            <span id="speaker">弥娅</span>
+            <span id="emotion">等待你入席</span>
+          </div>
+          <p id="line" class="dialogue-line"></p>
+          <span class="continue-mark" aria-hidden="true"></span>
+          <div id="choices" class="choices"></div>
+          <form id="questionForm" class="question-form">
+            <label for="questionInput">把它说给我听</label>
+            <div class="question-entry">
+              <input id="questionInput" maxlength="90" autocomplete="off" placeholder="例如：我是否该继续这段关系？" />
+              <button id="micButton" type="button" aria-label="语音输入"><i data-lucide="mic"></i></button>
+              <button type="submit">告诉她</button>
+            </div>
+          </form>
+        </section>
+
+        <div id="sceneProgress" class="scene-progress" aria-label="占卜进度"></div>
+      </section>
+
+      <aside id="settings" class="settings-drawer" aria-hidden="true">
+        <div class="drawer-head">
+          <div><span>体验设置</span><strong>保持房间安静</strong></div>
+          <button id="closeSettings" class="icon-button" aria-label="关闭设置"><i data-lucide="x"></i></button>
+        </div>
+        <label class="setting-row"><span><strong>环境声音</strong><small>雨声、烛火与房间底噪</small></span><input id="soundSwitch" type="checkbox" checked /></label>
+        <label class="setting-row"><span><strong>始终显示字幕</strong><small>关闭后只在对话时短暂出现</small></span><input id="subtitleSwitch" type="checkbox" checked /></label>
+        <label class="setting-row"><span><strong>减少动态效果</strong><small>关闭镜头推进与漂浮粒子</small></span><input id="motionSwitch" type="checkbox" /></label>
+        <div class="drawer-separator"></div>
+        <button id="restartButton" class="drawer-action"><i data-lucide="rotate-ccw"></i> 重新开始这次占卜</button>
+        <button id="debugButton" class="drawer-action muted"><i data-lucide="braces"></i> 查看 Agent 状态</button>
+        <div id="agentState" class="agent-state"></div>
+      </aside>
+      <div id="scrim" class="scrim"></div>
+
+      <section id="loader" class="loader">
+        <div class="loader-orbit"><span></span><span></span><span></span></div>
+        <p>正在点亮月蚀之室</p>
+        <small id="loaderText">连接数字人 · 准备叙事状态</small>
+      </section>
+    </main>
+
+    <audio id="ambientAudio" loop preload="auto"><source src="audio/bgm1.mp3" type="audio/mpeg" /></audio>
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
